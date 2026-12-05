@@ -50,6 +50,12 @@ Each service must declare the same serving identity in its environment, process 
 
 Reusable checks are to bind loaded source and dependencies separately from host configuration, authenticate each serving identity, and compare only the content and graph relationships authorized for the selected destination. Keep intentional exceptions explicit rather than making every store match. Neither code alignment nor scoped content checks prove that every eligible document is discoverable or that ranking has improved; a complete-retrieval extension was not deployed or validated by this update.
 
+## Single-maintenance codebase
+
+Prefer one maintained, versioned implementation over per-host code forks. Host differences should be expressed as explicit environment and launcher overrides — serving identity, store and manifest bindings, endpoint locality, and dependency pins — never as divergent copies of the shared code. A single identity-policy function resolves who sees what, so the same code serves both a full-access internal identity and a restricted partner identity.
+
+When a peer host has drifted, classify the drift before overwriting it. Compare at **function level** (which functions and classes exist on each side), not line level: refactoring relocates shared code and makes a stale fork look more divergent than it is. A peer that is a strict subset of the canonical tree can be aligned by copy; a peer carrying functions the canonical tree lacks is a real fork that needs merge review. Shared alignment is not content parity — reconcile the code tree separately from the data store.
+
 ### Logical and canonical runtime membership
 
 A dependency manifest can name code through logical paths while the native runtime inventory sees canonical filesystem paths. It can also include configuration and qualification evidence that are not executable modules. Treat these as distinct authenticated sets, not interchangeable file lists.

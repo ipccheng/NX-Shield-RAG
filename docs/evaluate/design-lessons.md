@@ -83,3 +83,7 @@ For architecture/supportability questions, do not compose a supported design fro
 ### Public docs should avoid dynamic operational facts
 
 Live row counts, private hostnames, internal paths, temporary benchmark numbers, and raw eval outputs go stale quickly and can leak context. Public docs should focus on stable design.
+
+### Re-chunking breaks key-based supersession
+
+When a source refresh changes the chunking scheme, old and new chunks of the same logical page can share no stable key. Reconcile supersession by page identity, not by chunk-key match: a refreshed page supersedes its older-chunked edition even when every key differs. When content in a serving store is changed in place, regenerate the qualification receipt so its content hash and row/version counts describe the new state — an honest receipt must not claim a state that no longer exists, even if the runtime only validates the receipt's file hash and policy gates at query time.

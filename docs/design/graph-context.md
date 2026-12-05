@@ -50,6 +50,10 @@ Treat graph context as an optional read-only projection of evidence, not an inde
 
 Resolve origins against the current query-scoped canonical evidence view, reconcile restrictive duplicates, and apply caller and model-processing policy. A stale, missing, superseded, or out-of-scope origin cannot authorize a graph hint. Do not expose restricted titles or source existence through a graph explanation. Recheck origins before evidence serialization.
 
+### Scoped origin authorization
+
+When the graph adapter runs as a separate probe or subprocess, pass an explicit authorized-origin scope — the exact set of chunk identifiers the caller may query — and require the probe to acknowledge that scope and return per-relationship origin receipts. Refuse hints whose origins fall outside the authorized scope or lack receipts, and version the probe's wire contract so a mismatched or downgraded responder fails closed. This turns the graph adapter into a bounded projection of evidence rather than an open database handle, and it preserves the access boundary across a process or host seam.
+
 Use only a small bounded ranking boost for admitted hints; protect exact-identifier results and source authority. Entity co-occurrence and graph distance are not semantic proof or support for a composed claim. Graph failure may use an explicitly qualified graph-disabled retrieval path, but identity/policy errors must not become a permissive fallback.
 
 ## Graph-shadow rollout

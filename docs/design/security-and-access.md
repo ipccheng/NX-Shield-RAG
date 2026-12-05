@@ -40,6 +40,16 @@ The same corpus can serve different agents if each MCP service/profile has a cle
 - partner-facing profile — restricted corpus and stronger citation rules,
 - public demo profile — public-only corpus and no internal fallbacks.
 
+## Graduated identity tiers
+
+Access is not a binary public/internal split. Model it as graduated tiers bound to an authenticated identity. Each tier is defined by:
+
+- an **allowed set** of confidentiality classes and effective-access classes — for example, a certified partner engineer may retrieve public plus selected internal technical content;
+- an **explicit deny set** that stays fail-closed regardless of the allowed set — strictly-confidential material, private/personal content, collaboration sources (team chat, shared docs), and ownership-restricted tags;
+- a **per-row grant flag** plus source-family and source-authority exclusions, so a broad confidentiality label alone never grants access.
+
+A relaxed tier is a code-level policy change, not a data re-sync. Rows already present in the store become visible through the policy plus an explicit per-row grant, while the deny set keeps excluded rows from surfacing. Verify both directions before treating the tier as active: relaxed content actually appears, and denied content never leaks, including under negative canaries that probe the deny set directly.
+
 ## Repository policy
 
 This public repo contains design docs only. Source scripts live in the private source repo. Credentials and data stores live outside Git. Governance records, approval decisions, risk assessments, and provider-review artifacts should stay in the appropriate internal systems and should not be copied into this public repository.
